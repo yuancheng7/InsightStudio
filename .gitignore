@@ -1,0 +1,5 @@
+AGENTS.md
+__pycache__
+.python-version
+*.pyc
+AGENTS.md.bak

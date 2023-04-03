@@ -1,0 +1,20 @@
+# Insight Studio
+
+Small command line scratchpad for capturing and searching personal project ideas.
+
+This is intentionally tiny and opinionated: it is aimed at a single developer
+who wants a durable place to write down ideas without having to open a full
+note taking app.
+
+## Usage
+
+The CLI is not published anywhere. From the repository root you can roughly do:
+
+```bash
+python -m insight_studio.cli add "Build a silly bot" -t bot -t experiment
+python -m insight_studio.cli list --tag bot
+python -m insight_studio.cli search "silly"
+```
+
+Ideas are stored as JSON in a single file (by default `~/.insight_studio.json`).
+
