@@ -1,5 +1,6 @@
-AGENTS.md
-__pycache__
-.python-version
 *.pyc
+AGENTS.md
+.python-version
 AGENTS.md.bak
+__pycache__
+.venv

@@ -1,0 +1,16 @@
+[project]
+name = "insight-studio"
+version = "0.1.0"
+description = "Tiny CLI scratchpad for personal project ideas."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Yuancheng" }
+]
+
+[project.scripts]
+insight-studio = "insight_studio.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
