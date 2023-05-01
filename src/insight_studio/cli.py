@@ -1,6 +1,8 @@
 import argparse
+
 from pathlib import Path
 
+from .config import AppConfig
 from .store import IdeaStore
 
 
@@ -44,7 +46,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     search_parser = subparsers.add_parser("search", help="Search ideas.")
-    search_parser.add_argument("query", help="Text to search for.")
+    search_parser.add_argument(
+        "query",
+        help="Text to search for in titles, descriptions and tags.",
+    )
 
     return parser
 
@@ -53,7 +58,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    store = IdeaStore(path=args.db)
+    config = AppConfig.from_env(explicit_path=args.db)
+    store = IdeaStore(path=config.db_path)
 
     if args.command == "add":
         idea = store.add_idea(
@@ -90,4 +96,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
