@@ -18,3 +18,9 @@ python -m insight_studio.cli search "silly"
 
 Ideas are stored as JSON in a single file (by default `~/.insight_studio.json`).
 
+If you want the data somewhere else you can point the CLI at
+a different file:
+
+```bash
+python -m insight_studio.cli --db /tmp/ideas.json list
+```
