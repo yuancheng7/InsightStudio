@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 
 from .config import AppConfig
+from .formatting import format_tags
 from .store import IdeaStore
 
 
@@ -76,8 +77,8 @@ def main(argv: list[str] | None = None) -> int:
             print("No ideas yet.")
             return 0
         for idea in ideas:
-            tags = ", ".join(idea.get("tags", []))
-            print(f"[{idea['id']}] {idea['title']} ({tags})")
+            tags = format_tags(idea.get("tags", []))
+            print(f"[{idea['id']}] {idea['title']} [{tags}]")
         return 0
 
     if args.command == "search":
@@ -86,8 +87,8 @@ def main(argv: list[str] | None = None) -> int:
             print("No ideas matched your query.")
             return 0
         for idea in ideas:
-            tags = ", ".join(idea.get("tags", []))
-            print(f"[{idea['id']}] {idea['title']} ({tags})")
+            tags = format_tags(idea.get("tags", []))
+            print(f"[{idea['id']}] {idea['title']} [{tags}]")
         return 0
 
     parser.error("Unknown command")
