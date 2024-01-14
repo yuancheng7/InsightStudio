@@ -4,3 +4,4 @@ AGENTS.md.bak
 __pycache__
 AGENTS.md
 .python-version
+scripts/*.log
