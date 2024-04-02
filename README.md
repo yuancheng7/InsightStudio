@@ -24,3 +24,11 @@ a different file:
 ```bash
 python -m insight_studio.cli --db /tmp/ideas.json list
 ```
+
+## Future tweaks
+
+This is intentionally minimal for now. If it turns out to be useful
+in day to day work, the next things to explore would probably be:
+
+- a quick `summary` command to display counts grouped by tag
+- a way to archive ideas that are no longer interesting without deleting them
